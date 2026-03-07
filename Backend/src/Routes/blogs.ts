@@ -239,6 +239,13 @@ blogRoute.get('/library/bulk', async (c) => {
                 name: true,
                 userId: true,
                 id: true,
+                blogs: {
+                    select: {
+                        id: true,
+                        title: true,
+                        content: true,
+                    }
+                }
             }
         });
         return c.json({
@@ -248,6 +255,96 @@ blogRoute.get('/library/bulk', async (c) => {
         c.status(400);
         return c.json({
             error: "Error while fetching all libraries"
+        });
+    }
+})
+
+blogRoute.put('/add-library', async (c) => {
+    const body = await c.req.json();
+    // const parsed = CreateLibraryInputs.safeParse(body);
+    // if (!parsed.success) {
+    //     c.status(411);
+    //     return c.json({
+    //         error: 'Check the Inputs of Library'
+    //     })
+    // }
+    const prisma = new PrismaClient({
+        accelerateUrl: c.env.DATABASE_URL,
+    }).$extends(withAccelerate())
+
+    try {
+        const blog = await prisma.blog.update({
+            where: {
+                id: body.blogId,
+            },
+            data: {
+                library: {
+                    connect: {
+                        id: body.libraryId,
+                    },
+                },
+            },
+            select: {
+                library: {
+                    select: {
+                        id: true,
+                        name: true,
+                    }
+                }
+            }
+        });
+        return c.json({
+            blog
+        });
+    } catch (error) {
+        c.status(400);
+        return c.json({
+            error: "Error while adding blog to library"
+        });
+    }
+})
+
+blogRoute.put('/remove-library', async (c) => {
+    const body = await c.req.json();
+    // const parsed = CreateLibraryInputs.safeParse(body);
+    // if (!parsed.success) {
+    //     c.status(411);
+    //     return c.json({
+    //         error: 'Check the Inputs of Library'
+    //     })
+    // }
+    const prisma = new PrismaClient({
+        accelerateUrl: c.env.DATABASE_URL,
+    }).$extends(withAccelerate())
+
+    try {
+        const blog = await prisma.blog.update({
+            where: {
+                id: body.blogId,
+            },
+            data: {
+                library: {
+                    disconnect: {
+                        id: body.libraryId,
+                    },
+                },
+            },
+            select: {
+                library: {
+                    select: {
+                        id: true,
+                        name: true,
+                    }
+                }
+            }
+        });
+        return c.json({
+            blog
+        });
+    } catch (error) {
+        c.status(400);
+        return c.json({
+            error: "Error while removing blog from library"
         });
     }
 })

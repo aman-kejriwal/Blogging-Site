@@ -5,17 +5,19 @@ import axios from "axios";
 import { Backend_URL } from "../../config";
 
 interface LibraryPopoverProps {
+    blogId: string;
     isOpen: boolean;
     onClose: () => void;
     anchorRef: React.RefObject<HTMLElement | null>;
 }
 
-export function LibraryPopover({ isOpen, onClose, anchorRef }: LibraryPopoverProps) {
+export function LibraryPopover({ blogId, isOpen, onClose, anchorRef }: LibraryPopoverProps) {
     const { library, loading } = useLibrary();
     const popoverRef = useRef<HTMLDivElement>(null);
     const [showCreateForm, setShowCreateForm] = useState(false);
     const [newListName, setNewListName] = useState("");
     const [creating, setCreating] = useState(false);
+    const [selectedLibrary, setSelectedLibrary] = useState<string[]>([]);
 
     // Position the popover below the anchor element
     useEffect(() => {
@@ -59,6 +61,35 @@ export function LibraryPopover({ isOpen, onClose, anchorRef }: LibraryPopoverPro
             setCreating(false);
         }
     };
+    const handleLibraryClick = async (id: string, checked: boolean) => {
+        if (checked) {
+            try {
+                const response = await axios.put(`${Backend_URL}/api/v1/blog/add-library`, {
+                    blogId,
+                    libraryId: id
+                }, {
+                    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+                });
+            } catch (error) {
+                console.error("Failed to add blog to library:", error);
+                alert("Failed to add blog to library");
+            }
+        }
+        else {
+            try {
+                const response = await axios.put(`${Backend_URL}/api/v1/blog/remove-library`, {
+                    blogId,
+                    libraryId: id
+                }, {
+                    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+                });
+            }
+            catch (error) {
+                console.error("Failed to remove blog from library:", error);
+                alert("Failed to remove blog from library");
+            }
+        }
+    };
 
     if (!isOpen) return null;
 
@@ -91,6 +122,7 @@ export function LibraryPopover({ isOpen, onClose, anchorRef }: LibraryPopoverPro
                                     id={`lib-checkbox-${item.id}`}
                                     type="checkbox"
                                     className="w-4 h-4 cursor-pointer border border-gray-300 rounded bg-white focus:ring-2 focus:ring-green-200"
+                                    onChange={(e) => handleLibraryClick(item.id, e.currentTarget.checked)}
                                 />
                                 <label
                                     htmlFor={`lib-checkbox-${item.id}`}

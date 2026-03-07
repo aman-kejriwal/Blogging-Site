@@ -25,14 +25,13 @@ model User {
 }
 
 model Blog {
-  id        String   @id @default(uuid())
+  id        String    @id @default(uuid())
   authorId  String
   content   String
   title     String
-  published Boolean  @default(false)
-  author    User     @relation(fields: [authorId], references: [id])
-  library   Library? @relation(fields: [libraryId], references: [id])
-  libraryId String?
+  published Boolean   @default(false)
+  author    User      @relation(fields: [authorId], references: [id])
+  library   Library[]
 }
 
 model Library {

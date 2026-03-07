@@ -40,14 +40,14 @@ const BlogContent = ({ id, title, content }: { id: string; title: string; conten
                         </div>
                     </div>
                 </Link>
-                <ContentFeatures content={content} />
+                <ContentFeatures id={id} content={content} />
             </div>
             <img className="w-18 h-18 md:w-26 md:h-40 object-contain rounded-lg flex-shrink-0 self-start" src="/captain_america.png" alt="" />
         </div>
     );
 };
 
-const ContentFeatures = ({ content }: { content: string }) => {
+const ContentFeatures = ({ id, content }: { id: string; content: string }) => {
     const [isBookmarkActive, setIsBookmarkActive] = useState(false);
     const [isLibraryDialogOpen, setIsLibraryDialogOpen] = useState(false);
     const bookmarkRef = useRef<HTMLButtonElement>(null);
@@ -85,6 +85,7 @@ const ContentFeatures = ({ content }: { content: string }) => {
                             )}
                         </button>
                         <LibraryPopover
+                            blogId={id}
                             isOpen={isLibraryDialogOpen}
                             onClose={() => { setIsLibraryDialogOpen(false); setIsBookmarkActive(false); }}
                             anchorRef={bookmarkRef}
