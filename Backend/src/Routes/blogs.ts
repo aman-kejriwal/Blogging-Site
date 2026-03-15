@@ -185,15 +185,46 @@ blogRoute.post('/delete/:id', async (c) => {
         })
     }
 })
+blogRoute.get('/blog-libraries/:blogId', async (c) => {
+    const blogId = c.req.param("blogId");
+    const prisma = new PrismaClient({
+        accelerateUrl: c.env.DATABASE_URL,
+    }).$extends(withAccelerate())
+
+    try {
+        const blog = await prisma.blog.findFirst({
+            where: {
+                id: blogId
+            },
+            select: {
+                library: {
+                    select: {
+                        id: true,
+                        name: true,
+                    }
+                }
+            }
+        });
+        return c.json({
+            library: blog?.library || []
+        });
+    } catch (error) {
+        c.status(400);
+        return c.json({
+            error: "Error while fetching blog libraries"
+        });
+    }
+})
+
 blogRoute.post('/library', async (c) => {
     const body = await c.req.json();
-    // const parsed = CreateLibraryInputs.safeParse(body);
-    // if (!parsed.success) {
-    //     c.status(411);
-    //     return c.json({
-    //         error: 'Check the Inputs of Library'
-    //     })
-    // }
+    const name = body.name.trim();
+    if (!name) {
+        c.status(400);
+        return c.json({
+            error: 'Please enter the name of the library'
+        })
+    }
     const authorId = c.get("userId");
     const prisma = new PrismaClient({
         accelerateUrl: c.env.DATABASE_URL,
@@ -202,7 +233,7 @@ blogRoute.post('/library', async (c) => {
     try {
         const library = await prisma.library.create({
             data: {
-                name: body.name,
+                name: name,
                 userId: authorId,
             }
         });
@@ -348,5 +379,41 @@ blogRoute.put('/remove-library', async (c) => {
         });
     }
 })
+blogRoute.get('/library/:id', async (c) => {
+    const id = c.req.param("id");
+    const prisma = new PrismaClient({
+        accelerateUrl: c.env.DATABASE_URL,
+    }).$extends(withAccelerate())
+    try {
+        const blog = await prisma.blog.findMany({
+            where: {
+                library: {
+                    some: {
+                        id: id
+                    }
+                }
+            },
+            select: {
+                id: true,
+                title: true,
+                content: true,
+                author: {
+                    select: {
+                        id: true,
+                        name: true
+                    }
+                }
+            }
+        });
+        return c.json({
+            blog
+        });
+    } catch (error) {
+        c.status(400);
+        return c.json({
+            error: 'Error while fetching the first blog post'
+        })
+    }
+});
 
 //eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJJZCI6IjdiM2I4NGExLTdkZGItNGZhZS1iZjU0LTMwNTJhY2QzNjQwZiJ9.BUGW3RgUwVEQvKJVcJhfP62lVM1zXnoWAZqBbmIozQw

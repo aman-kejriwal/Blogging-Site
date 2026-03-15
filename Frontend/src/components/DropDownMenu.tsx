@@ -19,11 +19,11 @@ export const DropDownMenu = ({ name, username }: { name?: string, username?: str
             <div className="glass-strong rounded-2xl shadow-2xl shadow-black/10 overflow-hidden">
                 {/* Profile section */}
                 <div className="p-4 pb-3">
-                    <button className="flex items-center gap-3 w-full p-2 rounded-xl hover:bg-surface-100 transition-colors duration-200 group">
+                    <button className="flex items-center gap-3 w-full p-2 rounded-xl hover:bg-surface-100 dark:hover:bg-neutral-700 transition-colors duration-200 group">
                         <Avatar name={name} size={10} />
                         <div className="text-left">
-                            <p className="text-ink-300 text-sm font-medium group-hover:text-ink-400 transition-colors">{name || "User"}</p>
-                            <p className="text-ink-50 text-xs font-light">View profile</p>
+                            <p className="text-ink-300 dark:text-neutral-200 text-sm font-medium group-hover:text-ink-400 dark:group-hover:text-neutral-100 transition-colors">{name || "User"}</p>
+                            <p className="text-ink-50 dark:text-neutral-500 text-xs font-light group-hover:text-ink-100 dark:group-hover:text-neutral-400 transition-colors">View profile</p>
                         </div>
                     </button>
                 </div>
@@ -40,14 +40,14 @@ export const DropDownMenu = ({ name, username }: { name?: string, username?: str
 
                 {/* Membership section */}
                 <div className="p-2">
-                    <button className="w-full text-left px-4 py-2.5 rounded-xl hover:bg-surface-100 transition-colors duration-200 flex items-center gap-2">
-                        <span className="text-ink-100 text-sm font-normal">Become a Medium member</span>
+                    <button className="w-full text-left px-4 py-2.5 rounded-xl hover:bg-surface-100 dark:hover:bg-neutral-700 transition-colors duration-200 flex items-center gap-2 group">
+                        <span className="text-ink-100 dark:text-neutral-300 text-sm font-normal group-hover:text-ink-300 dark:group-hover:text-neutral-100 transition-colors">Become a Medium member</span>
                         <svg className="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                         </svg>
                     </button>
-                    <button className="w-full text-left px-4 py-2.5 rounded-xl hover:bg-surface-100 transition-colors duration-200">
-                        <span className="text-ink-100 text-sm font-normal">Apply to the Partner Program</span>
+                    <button className="w-full text-left px-4 py-2.5 rounded-xl hover:bg-surface-100 dark:hover:bg-neutral-700 transition-colors duration-200 group">
+                        <span className="text-ink-100 dark:text-neutral-300 text-sm font-normal group-hover:text-ink-300 dark:group-hover:text-neutral-100 transition-colors">Apply to the Partner Program</span>
                     </button>
                 </div>
 
@@ -56,14 +56,14 @@ export const DropDownMenu = ({ name, username }: { name?: string, username?: str
                 {/* Sign out */}
                 <div className="p-2">
                     <button
-                        className="w-full text-left px-4 py-2.5 rounded-xl hover:bg-red-50 transition-colors duration-200 group"
+                        className="w-full text-left px-4 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors duration-200 group"
                         onClick={() => {
                             localStorage.removeItem("token");
                             navigate("/getstarted");
                         }}
                     >
-                        <p className="text-ink-100 text-sm font-normal group-hover:text-red-600 transition-colors">Sign out</p>
-                        <p className="text-ink-50 text-xs font-light mt-0.5 group-hover:text-red-400 transition-colors">{maskedEmail}</p>
+                        <p className="text-ink-100 dark:text-neutral-300 text-sm font-normal group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">Sign out</p>
+                        <p className="text-ink-50 dark:text-neutral-500 text-xs font-light mt-0.5 group-hover:text-red-400 dark:group-hover:text-red-300 transition-colors">{maskedEmail}</p>
                     </button>
                 </div>
 
@@ -84,9 +84,9 @@ export const DropDownMenu = ({ name, username }: { name?: string, username?: str
 
 function MenuItem({ icon, label }: { icon: React.ReactNode; label: string }) {
     return (
-        <button className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-surface-100 transition-colors duration-200 group">
-            <span className="text-ink-50 group-hover:text-ink-300 transition-colors">{icon}</span>
-            <span className="text-ink-100 text-sm font-normal group-hover:text-ink-300 transition-colors">{label}</span>
+        <button className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-surface-100 dark:hover:bg-neutral-700 transition-colors duration-200 group">
+            <span className="text-ink-50 dark:text-neutral-500 group-hover:text-ink-300 dark:group-hover:text-neutral-300 transition-colors">{icon}</span>
+            <span className="text-ink-100 dark:text-neutral-300 text-sm font-normal group-hover:text-ink-300 dark:group-hover:text-neutral-100 transition-colors">{label}</span>
         </button>
     );
 }

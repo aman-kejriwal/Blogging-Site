@@ -10,14 +10,59 @@ interface LibraryPopoverProps {
     onClose: () => void;
     anchorRef: React.RefObject<HTMLElement | null>;
 }
+type Library = {
+    id: string;
+    name: string;
+}
 
 export function LibraryPopover({ blogId, isOpen, onClose, anchorRef }: LibraryPopoverProps) {
-    const { library, loading } = useLibrary();
+    // const { library, loading } = useLibrary();
+    const [library, setLibrary] = useState<Library[]>([]);
+    const [loading, setLoading] = useState(false);
     const popoverRef = useRef<HTMLDivElement>(null);
     const [showCreateForm, setShowCreateForm] = useState(false);
     const [newListName, setNewListName] = useState("");
     const [creating, setCreating] = useState(false);
-    const [selectedLibrary, setSelectedLibrary] = useState<string[]>([]);
+    const [selectedLibrary, setSelectedLibrary] = useState<Library[]>([]);
+    const [loadingBlogLibraries, setLoadingBlogLibraries] = useState(false);
+
+    // Fetch the blog's current library associations when the popover opens
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        setLoading(true);
+        axios.get(`${Backend_URL}/api/v1/blog/library/bulk`, {
+            headers: { Authorization: `Bearer ${token}` },
+        })
+            .then((response) => {
+                setLibrary(response.data.library);
+            })
+            .catch((error) => {
+                alert(error);
+                console.error("Failed to fetch libraries:", error);
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+
+        setLoadingBlogLibraries(true);
+        axios.get(`${Backend_URL}/api/v1/blog/blog-libraries/${blogId}`, {
+            headers: { Authorization: `Bearer ${token}` },
+        })
+            .then((response) => {
+                setSelectedLibrary(response.data.library);
+            })
+            .catch((error) => {
+                alert(error);
+                console.error("Failed to fetch blog libraries:", error);
+            })
+            .finally(() => {
+                setLoadingBlogLibraries(false);
+            });
+    }, [isOpen, blogId]);
 
     // Position the popover below the anchor element
     useEffect(() => {
@@ -48,7 +93,6 @@ export function LibraryPopover({ blogId, isOpen, onClose, anchorRef }: LibraryPo
         try {
             await axios.post(`${Backend_URL}/api/v1/blog/library`, {
                 name: newListName.trim(),
-                userId: library[0].userId
             }, {
                 headers: { Authorization: `Bearer ${token}` },
             });
@@ -56,6 +100,7 @@ export function LibraryPopover({ blogId, isOpen, onClose, anchorRef }: LibraryPo
             setShowCreateForm(false);
             onClose();
         } catch (err) {
+            alert(err)
             console.error("Failed to create library:", err);
         } finally {
             setCreating(false);
@@ -70,6 +115,7 @@ export function LibraryPopover({ blogId, isOpen, onClose, anchorRef }: LibraryPo
                 }, {
                     headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
                 });
+                setSelectedLibrary(response.data.blog.library);
             } catch (error) {
                 console.error("Failed to add blog to library:", error);
                 alert("Failed to add blog to library");
@@ -83,6 +129,7 @@ export function LibraryPopover({ blogId, isOpen, onClose, anchorRef }: LibraryPo
                 }, {
                     headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
                 });
+                setSelectedLibrary(response.data.blog.library);
             }
             catch (error) {
                 console.error("Failed to remove blog from library:", error);
@@ -93,9 +140,19 @@ export function LibraryPopover({ blogId, isOpen, onClose, anchorRef }: LibraryPo
 
     if (!isOpen) return null;
 
+    function checkIfExist(id: string, selectedLibrary: Library[]): boolean | undefined {
+        for (let i = 0; i < selectedLibrary.length; i++) {
+            if (selectedLibrary[i].id === id) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     return createPortal(
         <>
             {/* Backdrop */}
+
             <div
                 className="fixed inset-0 z-[9998]"
                 onClick={onClose}
@@ -108,7 +165,7 @@ export function LibraryPopover({ blogId, isOpen, onClose, anchorRef }: LibraryPo
             >
                 {/* Library list */}
                 <div className="flex flex-col gap-1 mb-4">
-                    {loading ? (
+                    {(loading || loadingBlogLibraries) ? (
                         <div className="flex justify-center items-center w-full py-2">
                             <svg className="animate-spin h-6 w-6 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
@@ -120,6 +177,7 @@ export function LibraryPopover({ blogId, isOpen, onClose, anchorRef }: LibraryPo
                             <div className="flex items-center py-1" key={item.id}>
                                 <input
                                     id={`lib-checkbox-${item.id}`}
+                                    checked={checkIfExist(item.id, selectedLibrary)}
                                     type="checkbox"
                                     className="w-4 h-4 cursor-pointer border border-gray-300 rounded bg-white focus:ring-2 focus:ring-green-200"
                                     onChange={(e) => handleLibraryClick(item.id, e.currentTarget.checked)}

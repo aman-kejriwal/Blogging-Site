@@ -7,6 +7,7 @@ import { DropDownMenu } from "./DropDownMenu";
 import { Sidebar } from "./Sidebar";
 import { Link } from "react-router-dom";
 import { useUser } from "../hooks";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const AppBar = ({ title, content, sidebarOpen, setSidebarOpen }: { title?: string, content?: string, sidebarOpen?: boolean, setSidebarOpen?: (open: boolean) => void }) => {
     const navigate = useNavigate();
@@ -35,7 +36,7 @@ export const AppBar = ({ title, content, sidebarOpen, setSidebarOpen }: { title?
     }, []);
 
     return (
-        <div className="relative">
+        <div className="relative z-40">
             {/* Toast notification */}
             <div className={`fixed top-0 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-out
                 ${showToast ? "translate-y-4 opacity-100" : "-translate-y-full opacity-0"}`}
@@ -58,7 +59,7 @@ export const AppBar = ({ title, content, sidebarOpen, setSidebarOpen }: { title?
 
 
             {/* AppBar */}
-            <div className="px-6 md:px-12 py-3 flex items-center bg-white/80 backdrop-blur-md">
+            <div className="px-6 md:px-12 py-3 flex items-center bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md">
                 <div className="flex items-center gap-3">
                     {/* Hamburger menu */}
                     {!isPublishPage && (
@@ -124,8 +125,11 @@ export const AppBar = ({ title, content, sidebarOpen, setSidebarOpen }: { title?
                         </button>
                     )}
 
+                    {/* Theme toggle */}
+                    <ThemeToggle />
+
                     {/* Notification bell */}
-                    <button className="text-ink-50 hover:text-ink-400 transition-colors duration-200 p-1">
+                    <button className="text-ink-50 dark:text-neutral-400 hover:text-ink-400 dark:hover:text-neutral-200 transition-colors duration-200 p-1">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
                         </svg>
@@ -133,14 +137,18 @@ export const AppBar = ({ title, content, sidebarOpen, setSidebarOpen }: { title?
 
                     {/* Avatar & Dropdown */}
                     {open && <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />}
-                    <div ref={dropdownRef} className="relative">
+                    <div ref={dropdownRef} className="relative z-50">
                         <button
                             className="rounded-full transition-transform duration-200 hover:scale-105"
                             onClick={() => setOpen(!open)}
                         >
                             <Avatar name={user?.name} open={open} />
                         </button>
-                        {open && <DropDownMenu name={user?.name} username={user?.username} />}
+                        {open && (
+                            <div className="pointer-events-auto" onMouseDown={(e) => e.stopPropagation()}>
+                                <DropDownMenu name={user?.name} username={user?.username} />
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>

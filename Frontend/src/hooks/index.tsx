@@ -17,7 +17,8 @@ type User = {
 type Library = {
     name: string,
     userId: string,
-    id: string
+    id: string,
+    blogs: Blog[]
 }
 export const useBlogs = () => {
     const [loading, setLoading] = useState(true);

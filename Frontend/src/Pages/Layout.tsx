@@ -6,8 +6,8 @@ export const Layout = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
     return (
-        <div className="min-h-screen bg-white">
-            <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-md">
+        <div className="min-h-screen bg-white dark:bg-neutral-900 dark:text-neutral-100 transition-colors duration-300">
+            <div className="sticky top-0 z-50 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md">
                 <AppBar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
             </div>
             <main

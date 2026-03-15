@@ -31,10 +31,10 @@ const BlogContent = ({ id, title, content }: { id: string; title: string; conten
                 <Link to={`/blog/:${id}`} className="block group/link">
                     <div className="flex gap-6 md:gap-10">
                         <div className="flex-1 min-w-0">
-                            <h2 className="font-extrabold text-xl md:text-2xl text-ink-400 leading-snug mb-2 group-hover/link:text-brand-600 transition-colors duration-300">
+                            <h2 className="font-extrabold text-xl md:text-2xl text-ink-400 dark:text-neutral-100 leading-snug mb-2 group-hover/link:text-brand-600 transition-colors duration-300">
                                 {title}
                             </h2>
-                            <p className="text-base font-source-serif font-light text-ink-100 leading-relaxed line-clamp-3">
+                            <p className="text-base font-source-serif font-light text-ink-100 dark:text-neutral-400 leading-relaxed line-clamp-3">
                                 {preview}
                             </p>
                         </div>
@@ -55,19 +55,18 @@ const ContentFeatures = ({ id, content }: { id: string; content: string }) => {
 
     return (
         <>
-
             <div className="flex items-center mt-4 gap-3">
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-surface-100 text-ink-100 hover:bg-surface-200 transition-colors duration-200 cursor-pointer">
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-surface-100 dark:bg-neutral-800 text-ink-100 dark:text-neutral-300 hover:bg-surface-200 dark:hover:bg-neutral-700 transition-colors duration-200 cursor-pointer">
                     Side Hustle
                 </span>
-                <span className="text-ink-50 text-sm font-light">
+                <span className="text-ink-50 dark:text-neutral-500 text-sm font-light">
                     {readTime} min read
                 </span>
                 <div className="ml-auto flex gap-3 items-center">
                     <div className="relative flex flex-col">
                         <button
                             ref={bookmarkRef}
-                            className="p-1.5 rounded-full hover:bg-surface-100 transition-all duration-200 text-ink-50 hover:text-ink-300"
+                            className="p-1.5 rounded-full hover:bg-surface-100 dark:hover:bg-neutral-800 transition-all duration-200 text-ink-50 dark:text-neutral-500 hover:text-ink-300 dark:hover:text-neutral-200"
                             onClick={() => {
                                 setIsBookmarkActive(!isBookmarkActive)
                                 setIsLibraryDialogOpen(!isLibraryDialogOpen);
@@ -92,7 +91,7 @@ const ContentFeatures = ({ id, content }: { id: string; content: string }) => {
                         />
                     </div>
                     <button
-                        className="p-1.5 rounded-full hover:bg-surface-100 transition-all duration-200 text-ink-50 hover:text-ink-300"
+                        className="p-1.5 rounded-full hover:bg-surface-100 dark:hover:bg-neutral-800 transition-all duration-200 text-ink-50 dark:text-neutral-500 hover:text-ink-300 dark:hover:text-neutral-200"
                         aria-label="More Options"
                     >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -110,16 +109,16 @@ const About = ({ name, date }: { name: string; date: Date }) => {
     return (
         <div className="flex items-center gap-3">
             <Avatar name={name} size={8} />
-            <span className="text-ink-300 text-sm font-medium">{name}</span>
-            <span className="w-1 h-1 rounded-full bg-ink-50" />
-            <span className="text-ink-50 text-sm font-light">
+            <span className="text-ink-300 dark:text-neutral-200 text-sm font-medium">{name}</span>
+            <span className="w-1 h-1 rounded-full bg-ink-50 dark:bg-neutral-600" />
+            <span className="text-ink-50 dark:text-neutral-500 text-sm font-light">
                 {date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
             </span>
             <div className="flex items-center gap-1 ml-1">
                 <svg className="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
-                <span className="text-ink-50 text-xs font-light">Member Only</span>
+                <span className="text-ink-50 dark:text-neutral-500 text-xs font-light">Member Only</span>
             </div>
         </div>
     );
