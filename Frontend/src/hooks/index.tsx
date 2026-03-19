@@ -10,10 +10,6 @@ type Blog = {
         name: string
     } | null
 }
-type User = {
-    name: string,
-    username: string
-}
 type Library = {
     name: string,
     userId: string,

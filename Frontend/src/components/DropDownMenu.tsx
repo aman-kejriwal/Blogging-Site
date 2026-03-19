@@ -16,7 +16,7 @@ export const DropDownMenu = ({ name, username }: { name?: string, username?: str
 
     return (
         <div className="absolute right-0 top-14 w-64 z-20 animate-slide-down origin-top-right">
-            <div className="glass-strong rounded-2xl shadow-2xl shadow-black/10 overflow-hidden">
+            <div className="bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md rounded-2xl shadow-2xl shadow-black/10 overflow-hidden border border-neutral-200 dark:border-neutral-800">
                 {/* Profile section */}
                 <div className="p-4 pb-3">
                     <button className="flex items-center gap-3 w-full p-2 rounded-xl hover:bg-surface-100 dark:hover:bg-neutral-700 transition-colors duration-200 group">

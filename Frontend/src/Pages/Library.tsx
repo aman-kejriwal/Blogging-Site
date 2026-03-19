@@ -46,7 +46,7 @@ const StackedImages = ({ count }: { count: number }) => {
 };
 
 export const Library = () => {
-    const { library, loading } = useLibrary(); const { user } = useUser();
+    const { library } = useLibrary(); const { user } = useUser();
     const [openDropdownId, setOpenDropdownId] = useState<String | null>(null);
     const dropdownRef = useRef<HTMLDivElement>(null);
     const [isNewListDialogOpen, setIsNewListDialogOpen] = useState(false);

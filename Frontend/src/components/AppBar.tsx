@@ -8,6 +8,7 @@ import { Sidebar } from "./Sidebar";
 import { Link } from "react-router-dom";
 import { useUser } from "../hooks";
 import { ThemeToggle } from "./ThemeToggle";
+import LiquidGlass from "./LiquidGlass";
 
 export const AppBar = ({ title, content, sidebarOpen, setSidebarOpen }: { title?: string, content?: string, sidebarOpen?: boolean, setSidebarOpen?: (open: boolean) => void }) => {
     const navigate = useNavigate();
@@ -41,7 +42,7 @@ export const AppBar = ({ title, content, sidebarOpen, setSidebarOpen }: { title?
             <div className={`fixed top-0 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-out
                 ${showToast ? "translate-y-4 opacity-100" : "-translate-y-full opacity-0"}`}
             >
-                <div className="glass-strong rounded-2xl shadow-xl px-6 py-4 flex items-center gap-3 max-w-lg border border-amber-100/50">
+                <div className="bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md rounded-2xl shadow-xl px-6 py-4 flex items-center gap-3 max-w-lg border border-amber-100/50">
                     <span className="text-xl">✏️</span>
                     <p className="text-ink-200 text-sm font-normal leading-relaxed">
                         Your story needs a bit more content. Add more and try publishing again.
@@ -100,29 +101,42 @@ export const AppBar = ({ title, content, sidebarOpen, setSidebarOpen }: { title?
                         </button>
                     )}
 
-                    {/* Publish button */}
+                    {/* Publish button — liquid glass effect */}
                     {isPublishPage && (
-                        <button
-                            className="btn-brand text-sm px-5 py-2"
-                            onClick={() => {
-                                if (!title || !content || title.length < 15 || content.length < 100) {
-                                    setShowToast(true);
-                                    return;
-                                }
-                                const token = localStorage.getItem("token");
-                                if (!token) { navigate("/signin"); return; }
-                                axios.post(`${Backend_URL}/api/v1/blog`, {
-                                    title, content
-                                }, {
-                                    headers: { Authorization: `Bearer ${token}` }
-                                }).then(res => {
-                                    console.log(res.data);
-                                    navigate("/blogs");
-                                }).catch(err => console.log(err))
-                            }}
-                        >
-                            Publish
-                        </button>
+                        <div className="relative flex items-center justify-center mr-2" style={{ width: 110, height: 42 }}>
+                            <LiquidGlass
+                                padding="10px 20px"
+                                cornerRadius={999}
+                                displacementScale={70}
+                                blurAmount={0.0625}
+                                saturation={140}
+                                aberrationIntensity={2}
+                                elasticity={0.15}
+                                style={{
+                                    position: "absolute",
+                                    top: "50%",
+                                    left: "50%",
+                                }}
+                                onClick={() => {
+                                    if (!title || !content || title.length < 15 || content.length < 100) {
+                                        setShowToast(true);
+                                        return;
+                                    }
+                                    const token = localStorage.getItem("token");
+                                    if (!token) { navigate("/signin"); return; }
+                                    axios.post(`${Backend_URL}/api/v1/blog`, {
+                                        title, content
+                                    }, {
+                                        headers: { Authorization: `Bearer ${token}` }
+                                    }).then(res => {
+                                        console.log(res.data);
+                                        navigate("/blogs");
+                                    }).catch(err => console.log(err))
+                                }}
+                            >
+                                Publish
+                            </LiquidGlass>
+                        </div>
                     )}
 
                     {/* Theme toggle */}

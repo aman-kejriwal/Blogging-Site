@@ -48,7 +48,7 @@ export const NewListDialog = ({ isOpen, onClose, onSuccess }: NewListDialogProps
             />
 
             {/* Dialog Content */}
-            <div className="relative w-full max-w-md liquid-glass p-6 animate-droplet rounded-2xl">
+            <div className="relative w-full max-w-md bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border border-neutral-200 dark:border-neutral-800 p-6 animate-droplet rounded-2xl">
                 <div className="flex justify-between items-center mb-6">
                     <h2 className="text-2xl font-bold font-serif text-ink-400 dark:text-neutral-100">Create a new list</h2>
                     <button

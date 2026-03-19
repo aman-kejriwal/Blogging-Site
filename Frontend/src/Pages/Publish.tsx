@@ -40,7 +40,7 @@ export const Publish = () => {
                     />
                     {/* Word count */}
                     {wordCount > 0 && (
-                        <div className="fixed bottom-6 right-8 px-4 py-2 rounded-full glass text-xs text-ink-50 font-light shadow-lg">
+                        <div className="fixed bottom-6 right-8 px-4 py-2 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs text-ink-50 font-light shadow-lg">
                             {wordCount} {wordCount === 1 ? 'word' : 'words'}
                         </div>
                     )}

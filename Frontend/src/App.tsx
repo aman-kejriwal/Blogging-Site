@@ -16,8 +16,8 @@ function App() {
     <ThemeProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<GetStarted />} />
           <Route path="/publish" element={<Publish />} />
-          <Route path="/getstarted" element={<GetStarted />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/signin" element={<SignIn />} />
           <Route element={<Layout />}>
